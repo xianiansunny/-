@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with skill scores",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "position": { "type": "string" },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "productKnowledge": { "type": "number" },
+            "personalCapability": { "type": "number" },
+            "safetyAwareness": { "type": "number" },
+            "technicalSkills": { "type": "number" },
+            "teamCollaboration": { "type": "number" },
+            "marketUnderstanding": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "name"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Exam question content",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "topic": { "type": "string" },
+        "answer": { "type": "string" },
+        "distractors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ExamSession": {
+      "title": "ExamSession",
+      "description": "A record of an exam attempt",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "score": { "type": "number" },
+        "timestamp": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "questions": {
+      "schema": "Question",
+      "description": "Question bank"
+    },
+    "sessions": {
+      "schema": "ExamSession",
+      "description": "Exam records"
+    }
+  }
+}
